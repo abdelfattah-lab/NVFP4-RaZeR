@@ -703,7 +703,7 @@ def quant_nvfp4_razer_e4m3(w_fp, n_bits: int=4, groupsize: Optional[int]=None):
             w_q_fp4, special_value
         )
         # Dequantize and calculate error
-        quant_error            = (w_q_razer_tmp - block_scale_q).pow(2).mean(-1)
+        quant_error            = (w_q_razer_tmp - w_scaled).pow(2).mean(-1)
         mask_update            = torch.lt(quant_error, error)
         error[mask_update]     = quant_error[mask_update]
         w_q_razer[mask_update] = w_q_razer_tmp[mask_update]
